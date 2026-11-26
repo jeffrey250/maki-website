@@ -65,12 +65,17 @@ const SITES = [ // id, label, x, y, group, label side
   ["KW", "Kaiwaka", 557, 440, "far", "t"], ["GU", "Gundries", 120, 33, "far", "r"],
 ];
 const DISCHARGE = [216, 652];
-const START = [258, 702];
-// The order the USV visits the sites in the replay, with the water it travels through between.
+const LAUNCH = [199, 671];  // west bank, just south of the discharge (owner, 2026-11-27)
+const START = [207, 667];
+// The owner's planned visit, converted from the route drawn on the monitoring
+// plan: up the west side to NL and on to Gundries, back down the east side of
+// the north arm and out to Kaiwaka, back to NC and NR, down the east side to
+// SR, across SC and SL, and home.
 const ROUTE = [
-  START, "SR", "SC", "SL", [236, 700], [238, 620], "NL", "NC", "NR", [286, 500], [300, 456], [360, 432], [450, 428], "KW",
-  [450, 420], [352, 414], [276, 384], [240, 330], [200, 250], [175, 150], [150, 80], "GU", [160, 80], [190, 170], [215, 260],
-  [240, 350], [250, 430], [250, 500], [250, 600], [254, 660], START,
+  START, [207, 587], "NL", [205, 474], [226, 381], [234, 342], [222, 265], [199, 179], [168, 109], [133, 55], "GU",
+  [176, 125], [211, 234], [242, 327], [281, 373], [312, 393], [389, 400], [482, 420], "KW",
+  [529, 428], [436, 426], [327, 428], [281, 434], [265, 459], [254, 505], "NC", [257, 530], "NR",
+  [273, 591], [277, 676], [300, 738], "SR", "SC", "SL", [207, 707], [207, 680], START,
 ];
 
 // ---------- helpers ----------
@@ -148,7 +153,9 @@ const svg = `<svg class="mm-svg" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" role=
     <path class="mm-done" d="${smooth(routePts, false, 0.5)}"/>
     <g class="mm-dis" transform="translate(${DISCHARGE[0]} ${DISCHARGE[1]})"><circle class="rip r1" r="10"/><circle class="rip r2" r="10"/><rect x="-7" y="-7" width="14" height="14" rx="2" transform="rotate(45)"/></g>
     ${SITES.map(marker).join("")}
-    <g class="mm-lab dis"><rect x="${DISCHARGE[0] - 112}" y="${DISCHARGE[1] - 12}" width="94" height="24" rx="12"/><text x="${DISCHARGE[0] - 65}" y="${DISCHARGE[1] + 6}">Discharge</text></g>
+    <g class="mm-lab dis"><rect x="${DISCHARGE[0] + 16}" y="${DISCHARGE[1] - 12}" width="94" height="24" rx="12"/><text x="${DISCHARGE[0] + 63}" y="${DISCHARGE[1] + 6}">Discharge</text></g>
+    <g class="mm-launch" transform="translate(${LAUNCH[0]} ${LAUNCH[1]})"><circle r="11"/><path d="M-5 3 L5 3 L3 -1 L-3 -1 Z M0 -1 V-7 L4 -4"/></g>
+    <g class="mm-lab launch"><rect x="${LAUNCH[0] - 98}" y="${LAUNCH[1] - 12}" width="82" height="24" rx="12"/><text x="${LAUNCH[0] - 57}" y="${LAUNCH[1] + 6}">Launch</text></g>
     ${SITES.map(label).join("")}
     <g class="mm-usv"><circle class="ping" r="16"/><path d="M-13 -7 L8 -7 L15 0 L8 7 L-13 7 Z"/></g>
     <g class="mm-north" transform="translate(${VB.x + VB.w - 34} 34)"><circle r="20"/><path d="M0 -13 L7 9 L0 4 L-7 9 Z"/><text y="42">N</text></g>

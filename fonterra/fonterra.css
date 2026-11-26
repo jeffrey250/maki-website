@@ -316,3 +316,10 @@ body.fon:not(.is-strip) #water-assets .minor { margin-top: auto; margin-bottom: 
 
 /* link to the full company profile in the top bar (hidden on narrow screens) */
 @media (max-width: 760px) { .fon .bar-profile { display: none; } }
+
+/* page 2: launch point, and the readout's footer row */
+.mm-launch circle { fill: #fff; stroke: var(--night); stroke-width: 2; }
+.mm-launch path { fill: none; stroke: var(--night); stroke-width: 1.8; stroke-linejoin: round; }
+.mm-lab.launch text { fill: var(--night); font: 700 14px var(--head); }
+.fon .pg-in .mm-hud .mm-hud-foot { display: flex; justify-content: space-between; gap: calc(var(--u) * .8); }
+.mm-hud-foot b { color: #fff; font-variant-numeric: tabular-nums; }

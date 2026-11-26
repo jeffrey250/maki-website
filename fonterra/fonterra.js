@@ -11,10 +11,10 @@
   var path = svg.querySelector('.mm-done'), boat = svg.querySelector('.mm-usv');
   if (!path || !boat || !path.getTotalLength) return;
 
-  var ORDER = ['SR', 'SC', 'SL', 'NL', 'NC', 'NR', 'KW', 'GU'];
+  var ORDER = ['NL', 'GU', 'KW', 'NC', 'NR', 'SR', 'SC', 'SL'];
   var NAME = { SR: 'SR', SC: 'SC', SL: 'SL', NL: 'NL', NC: 'NC', NR: 'NR', KW: 'Kaiwaka', GU: 'Gundries' };
   var READ = { // temp °C, pH, DO mg/L, salinity PSU, turbidity NTU (illustrative)
-    START: [17.3, 7.9, 7.9, 27.6, 10],
+    START: [17.5, 7.8, 7.7, 26.6, 12],
     SR: [17.2, 7.9, 8.0, 28.1, 9], SC: [17.3, 7.9, 7.9, 27.8, 10], SL: [17.4, 7.9, 7.8, 27.4, 11],
     NL: [17.6, 7.8, 7.6, 25.9, 13], NC: [17.6, 7.8, 7.5, 25.6, 14], NR: [17.5, 7.8, 7.6, 25.8, 13],
     KW: [18.1, 7.6, 7.2, 18.4, 21], GU: [18.4, 7.5, 7.0, 16.2, 24]
@@ -38,7 +38,10 @@
   });
 
   // Timeline: travel at an even pace, then measure + sample at each stop.
-  var SPEED = L / 26000, MEASURE = 1300, SAMPLE = 1300, HOLD = 3500;
+  // Real-world figures shown in the readout: the owner runs the boat at a
+  // cautious 1 m/s (top speed 1.5 m/s) and holds 30–60 s at each site.
+  var M_PER_UNIT = 2.3, BOAT_MS = 1.0, HOLD_S = 45;
+  var SPEED = L / 30000, MEASURE = 1100, SAMPLE = 1100, HOLD = 3500;
   var plan = [], t = 0, last = 0;
   stops.forEach(function (s, i) {
     var d = (s.l - last) / SPEED;
@@ -90,6 +93,14 @@
     hud.site.textContent = siteName;
     hud.status.textContent = status;
     hud.done.textContent = Math.floor(done);
+    // mission clock: travel at 1 m/s plus a 45 s hold per site visited so far
+    var held = 0;
+    if (seg && seg.stop != null) held = seg.stop * HOLD_S + HOLD_S * (ms - seg.t0 + (seg.phase === 'Sampling' ? MEASURE : 0)) / (MEASURE + SAMPLE);
+    else held = Math.min(8, Math.ceil(done)) * HOLD_S;
+    var secs = l * M_PER_UNIT / BOAT_MS + held;
+    hud.clock.textContent = Math.floor(secs / 3600) + ':' + ('0' + Math.floor(secs / 60) % 60).slice(-2);
+    hud.dist.textContent = (l * M_PER_UNIT / 1000).toFixed(1);
+    hud.spd.textContent = (seg && seg.stop == null) ? BOAT_MS.toFixed(1) : '0.0';
     hud.bar.style.width = (l / L * 100).toFixed(1) + '%';
   }
 
