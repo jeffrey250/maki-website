@@ -15,11 +15,15 @@
   var prevBtn = document.querySelector('[data-act="prev"]');
   var nextBtn = document.querySelector('[data-act="next"]');
   var seen = {};
+  // Other booklets reuse this engine: they set their own running footer and
+  // page shape (height / width) on #book. The company profile uses the defaults.
+  var folio = book.dataset.folio || 'MĀKI Company Profile 2026';
+  var aspect = +book.dataset.aspect || 4 / 3;
 
   pages.forEach(function (pg, i) {
     pg.dataset.n = i + 1;
     var inner = pg.querySelector('.pg-in');
-    if (inner && i > 0 && i < N - 1) inner.setAttribute('data-folio', 'MĀKI Company Profile 2026 · ' + (i + 1));
+    if (inner && i > 0 && i < N - 1) inner.setAttribute('data-folio', folio + ' · ' + (i + 1));
   });
 
   if (printMode) {
@@ -34,7 +38,9 @@
   // ---------- motion targets: cards and figures rise in, staggered ----------
   ['.stats > *', '.badges > *', '.chips > li', '.caps > *', '.fleet > *', '.facts > *', '.outcomes > *', '.mosaic > *',
    '.logos > *', '.cs-index > li', '.steps > li', '.why > *', '.assure > *', '.duo > *', '.split', '.story',
-   '.road-item', '.toc > li', '.contact > li', '.media', '.yt', '.model', '.map > *', '.big-cta'
+   '.road-item', '.toc > li', '.contact > li', '.media', '.yt', '.model', '.map > *', '.big-cta',
+   '.benefits > *', '.param > li', '.run > li', '.report', '.bathy', '.estuary', '.pond-col', '.supports > b', '.rov figure',
+   '.tools > li', '.minor > div', '.teams > *', '.flow > li', '.why-list > li', '.fcontact'
   ].forEach(function (sel) {
     var groups = {};
     book.querySelectorAll('.pg-in ' + sel).forEach(function (el) {
@@ -180,8 +186,8 @@
   function layoutBook() {
     var top = 56, bottom = 70, side = 40;
     var availH = innerHeight - top - bottom - 20, availW = innerWidth - side * 2;
-    var ph = Math.min(availH, (availW / 2) * 4 / 3);
-    var pw = ph * 3 / 4;
+    var ph = Math.min(availH, (availW / 2) * aspect);
+    var pw = ph / aspect;
     book.style.width = (pw * 2) + 'px';
     book.style.height = ph + 'px';
     book.style.left = ((innerWidth - pw * 2) / 2) + 'px';
