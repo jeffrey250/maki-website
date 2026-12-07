@@ -644,3 +644,8 @@ body.print .wq-route .line { stroke: #4fd1ee; }
 #wrc-monitoring h2 { margin-top: calc(var(--u) * 2.4); margin-bottom: calc(var(--u) * 2); }
 #wrc-monitoring .wq-row { margin-top: calc(var(--u) * 1.6); grid-template-columns: calc(var(--u) * 14.5) calc(var(--u) * 14.5) 1fr; }
 .book.is-strip .band-img.band-boat { height: 250px; }
+
+/* Fonterra spread: drone clip as the banner */
+.band-img.band-estuary { display: block; height: calc(var(--u) * 50); object-position: 50% 70%; margin-bottom: calc(var(--u) * 2.8); background: #0c1218; }
+.book.is-strip .band-img.band-estuary { height: 230px; }
+#fonterra-visit .steps { margin-bottom: calc(var(--u) * 2); }
