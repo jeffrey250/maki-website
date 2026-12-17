@@ -16,5 +16,6 @@ Disallow: /tools/omokoroa-ponds/
 Disallow: /tools/klondyke-alignment/
 Disallow: /tools/klondyke-bank/
 Disallow: /tools/klondyke-flow/
+Disallow: /tools/taupo-rov/
 
 Sitemap: https://www.maki.nz/sitemap.xml
