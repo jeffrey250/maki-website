@@ -262,8 +262,8 @@ a:hover { color: var(--teal); }
 .road-item svg { width: calc(var(--u) * 16); color: var(--teal-light); margin-bottom: calc(var(--u) * 1.2); }
 .road-item p { font-size: calc(var(--u) * 2.05); color: #c8d4dd; }
 
-.logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2); align-items: center; }
-.logos img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: calc(var(--u) * 1); padding: calc(var(--u) * 1.2); }
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 1.6) calc(var(--u) * 2); align-items: center; }
+.logos img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: calc(var(--u) * 1); padding: calc(var(--u) * 1.2); }
 
 .big-cta { display: inline-block; background: var(--teal); color: #fff !important; text-decoration: none; font-family: var(--head); font-weight: 700; font-size: calc(var(--u) * 2.8); padding: calc(var(--u) * 1.8) calc(var(--u) * 5); border-radius: 99px; margin: calc(var(--u) * 1) 0 calc(var(--u) * 4); box-shadow: 0 8px 30px rgba(0,162,210,.35); transition: transform .2s; }
 .big-cta:hover { transform: translateY(-2px); background: var(--teal-dark); }
