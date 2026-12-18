@@ -1098,54 +1098,79 @@ section {
   .svc-modal-body { padding: 28px 22px; }
 }
 
-@media (max-width: 560px) {
-  .logo-track img { height: 63px; max-width: 146px; }
-  .logo-track { gap: 28px; }
-}
-
 /* ── CLIENTS ── */
-.logo-marquee {
-  overflow: hidden;
+.client-main,
+.client-more {
+  display: grid;
+  gap: 14px;
+}
+.client-main { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+.client-more { grid-template-columns: repeat(9, 1fr); margin-top: 14px; gap: 10px; }
+
+.client {
   position: relative;
-  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-}
-
-.logo-track {
   display: flex;
-  gap: 48px;
-  width: max-content;
   align-items: center;
-  animation: scroll-logos 28s linear infinite;
+  justify-content: center;
+  height: 138px;
+  padding: 16px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
 }
+.client img { display: block; max-width: 100%; max-height: 92px; width: auto; height: auto; object-fit: contain; }
+.client-main .client img { width: min(100%, 220px); height: 92px; }
+.client-more .client { height: 78px; padding: 10px; border-radius: 6px; }
+.client-more .client img { width: 100%; height: 52px; }
+.client img[alt="Mercury"] { transform: scale(1.35); } /* blank space inside the file */
+.client:has(img[src*="buller"]) { background: #1a2a35; border-color: #1a2a35; }
 
-.logo-track:hover {
-  animation-play-state: paused;
+/* Logos that lead to a case study: small arrow, then the work on hover */
+a.client::after {
+  content: "\2192";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: var(--teal);
+  font-size: 15px;
+  line-height: 1;
 }
-
-.logo-track img {
-  height: 90px;
-  width: auto;
-  max-width: 200px;
-  object-fit: contain;
-  filter: grayscale(0.1) opacity(0.85);
-  transition: filter 0.3s ease;
-  flex-shrink: 0;
+.client-more a.client::after { top: 4px; right: 6px; font-size: 12px; }
+a.client .client-work {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 9px 12px;
+  background: var(--teal-dark);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transform: translateY(101%);
+  transition: transform .25s ease;
 }
+a.client .client-work i { font-style: normal; }
+.client-more .client-work { padding: 5px 4px; font-size: 11.5px; }
+a.client:hover, a.client:focus-visible { border-color: var(--teal); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+a.client:hover .client-work, a.client:focus-visible .client-work { transform: none; }
 
-.logo-track img:hover {
-  filter: grayscale(0) opacity(1);
+@media (max-width: 900px) {
+  .client-more { grid-template-columns: repeat(3, 1fr); }
 }
-
-.logo-track img[src*="buller"] {
-  background: #1a2a35;
-  border-radius: 6px;
-  padding: 8px 14px;
+@media (max-width: 600px) {
+  .client-main, .client-more { gap: 8px; }
+  .client-more { margin-top: 8px; }
+  .client-main .client { height: 92px; padding: 10px; }
+  .client-main .client img { width: 100%; height: 60px; }
+  .client-more .client { height: 64px; }
+  .client-more .client img { height: 40px; }
+  a.client::after { top: 4px; right: 6px; font-size: 12px; }
+  a.client .client-work { display: none; }
 }
-
-@keyframes scroll-logos {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-33.333%); }
+@media (prefers-reduced-motion: reduce) {
+  .client.fade-up { opacity: 1; transform: none; transition: none; }
+  a.client .client-work { transition: none; }
 }
 
 /* ── VIDEO SECTION ── */
