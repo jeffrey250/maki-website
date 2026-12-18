@@ -662,11 +662,10 @@ body.print .wq-route .line { stroke: #4fd1ee; }
 /* Taupō: model vs footage, photogrammetry */
 .duo.duo-wide img { aspect-ratio: 16 / 9; }
 #taupo-compare .media, #taupo-photogrammetry .media { margin-bottom: calc(var(--u) * 1.4); }
-#taupo-photogrammetry .media img { background: #1b2127; }
 #taupo-photogrammetry .facts { margin: calc(var(--u) * 1.4) 0; }
 #taupo-photogrammetry .duo { margin: 0 0 calc(var(--u) * 1.6); }
 #taupo-photogrammetry .duo img { background: #1b2127; }
-#taupo-photogrammetry .media img { aspect-ratio: 2.05 / 1; object-position: 50% 55%; }
 #taupo-photogrammetry .note-strong { font-size: calc(var(--u) * 1.85); line-height: 1.45; color: #d6e1e9; margin: 0; }
 #taupo-photogrammetry .note-strong b { color: var(--teal-light); font-weight: 600; }
-#taupo-photogrammetry .media img { aspect-ratio: 2.3 / 1; }
+#taupo-photogrammetry .media video { display: block; aspect-ratio: 2.4 / 1; object-position: 50% 88%; }
+#taupo-photogrammetry figcaption { color: #a9b8c3; }
