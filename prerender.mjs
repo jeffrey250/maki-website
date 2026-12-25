@@ -11,15 +11,17 @@
 //
 //   node prerender.mjs
 //
-// Pages that already hold real static HTML (services/*, case-studies/*,
-// tools/*) are left alone, apart from the cache-busting stamps at the end.
+// The four main service pages are built from service-pages.mjs. The other
+// hand-written pages (services/*, case-studies/*) keep their own content but get
+// the same menu and footer as the rest of the site, and the cache-busting stamps.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { SERVICES, servicePage } from "./service-pages.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -187,6 +189,56 @@ for (const [path, file] of ROUTES) {
   console.log(`${path.padEnd(80)} ${body.length.toLocaleString()} chars`);
 }
 
+// ---------------------------------------------------------------------------
+// Service pages, and one shared menu and footer for the hand-written pages.
+// ---------------------------------------------------------------------------
+const hash = (file) => createHash("sha1").update(readFileSync(join(root, file))).digest("hex").slice(0, 8);
+const versions = { "app.js": hash("app.js"), "styles.css": hash("styles.css"), "site.js": hash("assets/site.js"), "service.css": hash("assets/service.css") };
+const stamp = (html) => html.replace(
+  /((?:href|src)="[^"]*?\/?)(app\.js|styles\.css|site\.js|service\.css)(?:\?v=[^"]*)?"/g,
+  (_m, prefix, name) => `${prefix}${name}?v=${versions[name]}"`
+);
+
+// nav() and footer() write links relative to a page one level down; these pages
+// sit at different depths, so make the links absolute.
+const shared = (path, call) => vm.runInContext(call, contextFor(path)).replace(/="\.\.?\//g, '="/');
+const saveIfChanged = (file, next) => {
+  const full = join(root, file);
+  let old = "";
+  try { old = readFileSync(full, "utf8"); } catch { mkdirSync(dirname(full), { recursive: true }); }
+  if (old !== next) { writeFileSync(full, next); written++; }
+};
+for (const s of SERVICES) {
+  saveIfChanged(`services/${s.slug}/index.html`, stamp(servicePage(s, shared("/services/", "nav()"), shared("/services/", "footer()"))));
+}
+// The question-and-answer search markup must say what the page says, so rebuild
+// it from the questions visible on the page.
+const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&rsquo;/g, "’").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+function matchFaq(html) {
+  const qa = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => [plain(m[1]), plain(m[2])]);
+  if (!qa.length) return html;
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, open, json, close) => {
+    const data = JSON.parse(json), faq = (data["@graph"] || [data]).find((x) => x["@type"] === "FAQPage");
+    if (!faq) return all;
+    const want = qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } }));
+    if (JSON.stringify(faq.mainEntity) === JSON.stringify(want)) return all;
+    faq.mainEntity = want;
+    return `${open}\n${JSON.stringify(data, null, 2)}\n    ${close}`;
+  });
+}
+const STATIC = ["services/bathymetry", "services/topography", "services/coastal", "case-studies", "case-studies/lakes-mapping", "case-studies/aotea-harbour", "case-studies/algae-bloom", "case-studies/ngaroto", "case-studies/rov-reservoir", "case-studies/taupo-reservoir", "case-studies/sediment-analysis", "case-studies/hobsonville-jetty", "case-studies/omokoroa-ponds", "privacy"];
+for (const dir of STATIC) {
+  const file = `${dir}/index.html`, isService = dir.startsWith("services/");
+  let menu = shared(isService ? "/services/" : "/about/", "nav()");
+  if (dir === "privacy") menu = menu.replace('nav-link active"', 'nav-link "');
+  else if (!isService) menu = menu.replace('nav-link active" href="/about/"', 'nav-link " href="/about/"').replace('nav-link " href="/case-studies/"', 'nav-link active" href="/case-studies/"');
+  const foot = shared("/services/", "footer()");
+  const html = readFileSync(join(root, file), "utf8");
+  if (!/<header class="site-header[^"]*">/.test(html) || !/<footer class="/.test(html)) { console.warn(`no menu or footer found: ${file}`); continue; }
+  saveIfChanged(file, matchFaq(html).replace(/<header class="(site-header[^"]*)">[\s\S]*?<\/header>/, (_m, cls) => menu.replace('class="site-header"', `class="${cls}"`)).replace(/<footer class="[^"]*">[\s\S]*?<\/footer>/, () => foot));
+}
+console.log(`${SERVICES.length} service pages built, menu and footer shared with ${STATIC.length} static pages.`);
+
 console.log(`\n${written} file(s) updated, ${ROUTES.length} route(s) rendered.`);
 
 // ---------------------------------------------------------------------------
@@ -203,11 +255,12 @@ console.log(`\n${written} file(s) updated, ${ROUTES.length} route(s) rendered.`)
 const SITEMAP = [
   ["/", "index.html", "weekly", "1.0"],
   ["/services/", "services/index.html", "monthly", "0.9"],
-  ["/services/stormwater/", "services/stormwater/index.html", "monthly", "0.85"],
-  ["/services/environmental/", "services/environmental/index.html", "monthly", "0.85"],
+  ["/services/wastewater/", "services/wastewater/index.html", "monthly", "0.9"],
+  ["/services/stormwater/", "services/stormwater/index.html", "monthly", "0.9"],
+  ["/services/environmental/", "services/environmental/index.html", "monthly", "0.9"],
   ["/services/bathymetry/", "services/bathymetry/index.html", "monthly", "0.85"],
   ["/services/topography/", "services/topography/index.html", "monthly", "0.85"],
-  ["/services/reservoir/", "services/reservoir/index.html", "monthly", "0.85"],
+  ["/services/reservoir/", "services/reservoir/index.html", "monthly", "0.9"],
   ["/services/coastal/", "services/coastal/index.html", "monthly", "0.85"],
   ["/solutions/", "solutions/index.html", "monthly", "0.9"],
   ["/case-studies/", "case-studies/index.html", "monthly", "0.8"],
@@ -216,6 +269,7 @@ const SITEMAP = [
   ["/case-studies/algae-bloom/", "case-studies/algae-bloom/index.html", "yearly", "0.8"],
   ["/case-studies/ngaroto/", "case-studies/ngaroto/index.html", "yearly", "0.8"],
   ["/case-studies/rov-reservoir/", "case-studies/rov-reservoir/index.html", "yearly", "0.8"],
+  ["/case-studies/taupo-reservoir/", "case-studies/taupo-reservoir/index.html", "yearly", "0.8"],
   ["/case-studies/sediment-analysis/", "case-studies/sediment-analysis/index.html", "yearly", "0.8"],
   ["/case-studies/hobsonville-jetty/", "case-studies/hobsonville-jetty/index.html", "yearly", "0.8"],
   ["/case-studies/omokoroa-ponds/", "case-studies/omokoroa-ponds/index.html", "yearly", "0.8"],
@@ -308,8 +362,6 @@ console.log(`case-study dateModified refreshed in ${dated} file(s).`);
 // does.
 // ---------------------------------------------------------------------------
 
-const hash = (file) => createHash("sha1").update(readFileSync(join(root, file))).digest("hex").slice(0, 8);
-const versions = { "app.js": hash("app.js"), "styles.css": hash("styles.css"), "site.js": hash("assets/site.js") };
 
 let stamped = 0;
 for (const file of [...new Set([...SITEMAP.map(([, f]) => f), "404.html", "privacy/index.html", "kayaksolo/index.html"])]) {
@@ -319,10 +371,7 @@ for (const file of [...new Set([...SITEMAP.map(([, f]) => f), "404.html", "priva
   } catch {
     continue;
   }
-  const next = html.replace(
-    /((?:href|src)="[^"]*?\/?)(app\.js|styles\.css|site\.js)(?:\?v=[^"]*)?"/g,
-    (_m, prefix, name) => `${prefix}${name}?v=${versions[name]}"`
-  );
+  const next = stamp(html);
   if (next !== html) {
     writeFileSync(join(root, file), next);
     stamped++;

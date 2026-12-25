@@ -46,6 +46,12 @@ re-stamps the `?v=` cache-busting hashes on `app.js` / `styles.css`. It is
 idempotent — running it with nothing changed rewrites nothing. Serving the
 site still needs no build step; this only runs when content changes.
 
+The four main service pages (`services/wastewater`, `stormwater`,
+`environmental`, `reservoir`) are built by the same command from
+`service-pages.mjs`: edit the wording there, not in their `index.html`. The menu
+and footer come from `nav()` and `footer()` in `app.js` and are copied into the
+other service pages, the case studies and the privacy page.
+
 Repo `jeffrey250/maki-website`; `CNAME` in the root is the GitHub Pages custom
 domain, so leave it in place.
 

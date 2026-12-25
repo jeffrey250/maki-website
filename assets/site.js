@@ -9,6 +9,7 @@
 //      contact_click   — an email or phone link was clicked (method: email|phone)
 //      enquire_click   — a link to /enquire/ was clicked (which button, which page)
 //      profile_download — the company profile PDF was downloaded
+//      video_play / video_complete — a service film was started / watched to the end
 //    Mark generate_lead and contact_click as key events in GA4
 //    (Admin > Data display > Events) so they show up as conversions.
 //
@@ -59,6 +60,9 @@
     if (d && d.type === 'hsFormCallback' && d.eventName === 'onFormSubmitted') formSubmitted(d.id);
   });
 
+  // People who ask their device for less motion get the still picture instead.
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   var io = 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       var v = entry.target;
@@ -77,9 +81,34 @@
       if (v.dataset.lazyBound) return;
       v.dataset.lazyBound = '1';
       v.muted = true;
+      if (still) return;
       if (io) io.observe(v);
       else v.play();
     });
+    root.querySelectorAll('video[data-film]').forEach(film);
+  }
+
+  // Service films: nothing downloads until someone presses play.
+  function film(v) {
+    if (v.dataset.filmBound) return;
+    v.dataset.filmBound = '1';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sp-play';
+    b.innerHTML = '<span>Play the film</span>';
+    b.setAttribute('aria-label', 'Play: ' + (v.getAttribute('aria-label') || 'film'));
+    v.controls = false;
+    v.parentNode.appendChild(b);
+    var info = { video_title: v.dataset.film, page_path: location.pathname };
+    b.addEventListener('click', function () {
+      b.hidden = true;
+      v.controls = true;
+      v.focus();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { b.hidden = false; });
+    });
+    v.addEventListener('play', function () { b.hidden = true; if (!v.dataset.played) { v.dataset.played = '1'; track('video_play', info); } });
+    v.addEventListener('ended', function () { track('video_complete', info); });
   }
 
   scan(document);

@@ -10,14 +10,15 @@ MĀKI is a New Zealand company that designs, develops and operates autonomous ma
 - **IoT monitoring systems** — Custom environmental sensor platforms, AI cameras, and remote monitoring buoys
 - **Bathymetric mapping** — High-resolution underwater depth surveys using sonar and RTK GPS
 - **Topo-bathymetric surveys** — Combined above-water and underwater mapping in a single dataset
-- **Stormwater & treatment pond surveys** — Sediment volume analysis for councils and infrastructure managers
-- **Water quality monitoring** — Autonomous real-time data collection for chlorophyll-a, phycocyanin, turbidity, dissolved oxygen, pH and temperature
-- **Water reservoir inspection** — Underwater ROV and surface rover inspection of reservoir walls, floors and inlet/outlet structures without dewatering or confined space entry
+- **Wastewater pond sludge surveys** — Sludge volume, thickness and cross-sections for oxidation, treatment and aerated ponds, measured by sonar boat (240, 200 and 30 kHz) without draining. Soft, low-density sludge over harder sludge may not show on sonar; TDS analysis, density layer analysis and manual measurements are available and quoted separately
+- **Stormwater pond sediment surveys** — Sediment volume, depth and remaining capacity, measured by sonar boat (240, 200 and 30 kHz), drone and measuring staff without draining. The same limits and optional detailed analysis apply as for wastewater ponds
+- **Water quality monitoring and sampling** — A robotic boat logs chlorophyll-a, phycocyanin, turbidity, dissolved oxygen, pH and temperature in lakes, rivers, estuaries and along the coast, and collects samples of up to 3 litres from as deep as 15 m for laboratory testing
+- **Water reservoir inspection** — Underwater ROV inspection of full drinking-water reservoirs: 4K video of the floor, walls, columns and pipes, a report, and an optional 3D model with each finding in place. No draining, divers or confined-space entry
 - **Coastal & underwater structure surveys** — Multibeam seabed mapping beneath jetties and wharves, harbour channel and sea-wall surveys, merged with RTK drone photogrammetry into one 3D model across the waterline
 
 ## Who MĀKI works with
 
-Regional councils, water utilities, environmental scientists, infrastructure managers, engineering firms, and researchers across New Zealand. Clients and partners include Waikato Regional Council, Auckland Council, Watercare, Ōtorohanga District Council, Western Bay of Plenty District Council, Buller District Council, Dutton Stormwater, Glasgow Contractors and Mercury.
+Regional councils, water utilities, environmental scientists, infrastructure managers, engineering firms, and researchers across New Zealand. Clients and partners include Waikato Regional Council, Auckland Council, Watercare, Ōtorohanga District Council, Western Bay of Plenty District Council, Taupō District Council, Buller District Council, Dutton Stormwater, Glasgow Contractors and Mercury.
 
 ## Key facts
 
@@ -41,11 +42,14 @@ Regional councils, water utilities, environmental scientists, infrastructure man
 
 ## Problems MĀKI solves (and where to read more)
 
-- How do I survey a stormwater pond or treatment pond without draining it? — https://www.maki.nz/services/stormwater/ (case study: https://www.maki.nz/case-studies/omokoroa-ponds/)
+- How do I measure the sludge in a wastewater oxidation pond? — https://www.maki.nz/services/wastewater/
+- How often does an oxidation pond need a sludge survey in New Zealand? — https://www.maki.nz/post/oxidation-pond-sludge-survey-every-three-years/
+- How often does a drinking-water reservoir need to be inspected in New Zealand? — https://www.maki.nz/post/drinking-water-reservoir-inspection-rules/
+- How do I survey a stormwater pond without draining it? — https://www.maki.nz/services/stormwater/ (case study: https://www.maki.nz/case-studies/omokoroa-ponds/)
 - How much sediment is in my pond, and when does it need desludging? — https://www.maki.nz/case-studies/sediment-analysis/
 - How do I map the depth of a lake, harbour or reservoir? — https://www.maki.nz/services/bathymetry/ (case studies: https://www.maki.nz/case-studies/lakes-mapping/, https://www.maki.nz/case-studies/ngaroto/)
 - How can water be sampled safely during a toxic algal bloom? — https://www.maki.nz/services/environmental/ (case study: https://www.maki.nz/case-studies/algae-bloom/)
-- Can a drinking-water reservoir be inspected without draining it or confined-space entry? — https://www.maki.nz/services/reservoir/ (case study: https://www.maki.nz/case-studies/rov-reservoir/)
+- Can a drinking-water reservoir be inspected without draining it or confined-space entry? — https://www.maki.nz/services/reservoir/ (case studies: https://www.maki.nz/case-studies/rov-reservoir/, https://www.maki.nz/case-studies/taupo-reservoir/)
 - How do I survey the seabed under a jetty or wharf, or a sea wall across the waterline? — https://www.maki.nz/services/coastal/ (case studies: https://www.maki.nz/case-studies/hobsonville-jetty/, https://www.maki.nz/case-studies/aotea-harbour/)
 - How do I survey a lake where motorboats are not allowed? — https://www.maki.nz/case-studies/ngaroto/
 
@@ -53,11 +57,12 @@ Regional councils, water utilities, environmental scientists, infrastructure man
 
 - Homepage: https://www.maki.nz/
 - Services: https://www.maki.nz/services/
-- Stormwater & Treatment Pond Surveys: https://www.maki.nz/services/stormwater/
+- Wastewater Pond Sludge Surveys: https://www.maki.nz/services/wastewater/
+- Stormwater Pond Sediment Surveys: https://www.maki.nz/services/stormwater/
 - Water Reservoir Inspection: https://www.maki.nz/services/reservoir/
 - Coastal & Underwater Structure Surveys: https://www.maki.nz/services/coastal/
 - Bathymetry: https://www.maki.nz/services/bathymetry/
-- Environmental Monitoring & Water Sampling: https://www.maki.nz/services/environmental/
+- Water Quality Monitoring & Sampling: https://www.maki.nz/services/environmental/
 - Topography: https://www.maki.nz/services/topography/
 - Solutions: https://www.maki.nz/solutions/
 - Products: https://www.maki.nz/products/
@@ -72,6 +77,7 @@ Regional councils, water utilities, environmental scientists, infrastructure man
 - Case Study — Topo-Bathymetric Mapping at Aotea Harbour: https://www.maki.nz/case-studies/aotea-harbour/
 - Case Study — Autonomous Algae Bloom Monitoring: https://www.maki.nz/case-studies/algae-bloom/
 - Case Study — Ngaroto Lake Bathymetric Survey: https://www.maki.nz/case-studies/ngaroto/
+- Case Study — Drinking-Water Reservoir in 3D (Taupō District Council): https://www.maki.nz/case-studies/taupo-reservoir/
 - Case Study — Drinking-Water Reservoir Inspection, Westport (Buller District Council): https://www.maki.nz/case-studies/rov-reservoir/
 - Case Study — Sediment Analysis for Stormwater & Wastewater Ponds: https://www.maki.nz/case-studies/sediment-analysis/
 - Case Study — Underwater 3D Mapping & Jetty Survey at Hobsonville Point: https://www.maki.nz/case-studies/hobsonville-jetty/
@@ -102,6 +108,10 @@ URL: https://www.maki.nz/case-studies/algae-bloom/
 MĀKI surveyed Lake Ngaroto, a 108-hectare Waipā peat lake with motorboat restrictions, in three days on site using a quiet autonomous inflatable e-kayak with depth and side-scan sonar. The survey produced the lake's first complete depth map, a 3D model and a side-scan mosaic of the lake floor, revealing a 55-metre submerged structure of unknown origin.
 URL: https://www.maki.nz/case-studies/ngaroto/
 
+### Drinking-Water Reservoir in 3D (Taupō District Council, 2026)
+For Taupō District Council, MĀKI inspected a full drinking-water reservoir with an underwater ROV over two dives, filming the floor, walls, pipes, curtain and all 26 pillars. The footage, drone photos of the roof and the original drawings were joined into one 3D model, inside and out, delivered with a report in a secure online booklet.
+URL: https://www.maki.nz/case-studies/taupo-reservoir/
+
 ### Drinking-Water Reservoir Inspection, Westport (Buller District Council)
 For Buller District Council, MĀKI inspected a drinking-water reservoir in Westport using an underwater ROV inside the reservoir and the MĀKI Rover to carry out the inspection on top of it — without draining the reservoir or sending anyone into a confined space. Video: https://www.youtube.com/watch?v=3tJPJQ17WJo
 URL: https://www.maki.nz/case-studies/rov-reservoir/
@@ -112,6 +122,8 @@ URL: https://www.maki.nz/case-studies/sediment-analysis/
 
 ## Recent articles
 
+- Oxidation pond sludge surveys every three years: how to plan yours — https://www.maki.nz/post/oxidation-pond-sludge-survey-every-three-years/
+- Drinking-water reservoir inspections: what the rules ask for — https://www.maki.nz/post/drinking-water-reservoir-inspection-rules/
 - Underwater 3D Mapping and Jetty Survey at Hobsonville Point — https://www.maki.nz/post/underwater-3d-mapping-and-jetty-survey-at-hobsonville-point/
 - Building Smart Monitoring for Remote Environments: MĀKI's IoT AI Camera Solution — https://www.maki.nz/post/building-smart-monitoring-for-remote-environments-maki-s-iot-ai-camera-solution/
 - Final Testing Completed: Integrated Marine IoT Monitoring System — https://www.maki.nz/post/final-testing-completed-integrated-marine-iot-monitoring-system/

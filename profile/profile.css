@@ -669,3 +669,14 @@ body.print .wq-route .line { stroke: #4fd1ee; }
 #taupo-photogrammetry .note-strong b { color: var(--teal-light); font-weight: 600; }
 #taupo-photogrammetry .media video { display: block; aspect-ratio: 2.4 / 1; object-position: 50% 88%; }
 #taupo-photogrammetry figcaption { color: #a9b8c3; }
+
+/* Two landscape pictures side by side; a tighter contents list for more entries */
+.duo-wide img { aspect-ratio: 16 / 10; }
+#reservoir-inspection .assure, #wastewater-ponds .duo { margin-bottom: calc(var(--u) * 1.6); }
+#wastewater-ponds .media video { aspect-ratio: 2.45 / 1; }
+#wastewater-ponds .note { margin-top: calc(var(--u) * 1.6); }
+#capabilities .duo { margin-top: calc(var(--u) * 3); }
+.toc li { padding-top: calc(var(--u) * .52); padding-bottom: calc(var(--u) * .52); }
+#case-studies .cs-index a { padding: calc(var(--u) * 1.2) 0; }
+#case-studies .cs-note { margin-bottom: 0; }
+#taupo-outputs .links { margin-top: calc(var(--u) * 2.4); }
