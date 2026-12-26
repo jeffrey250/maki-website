@@ -52,6 +52,11 @@ The four main service pages (`services/wastewater`, `stormwater`,
 and footer come from `nav()` and `footer()` in `app.js` and are copied into the
 other service pages, the case studies and the privacy page.
 
+The film after the client logos on the home page (`cutFilm()` in `app.js`) plays
+`assets/media/home/under-the-surface.mp4`, or `-tall.mp4` on phones. Both are
+rendered from `../MAKI website drafts/home-film-source` (see its README). If the
+timing of the film changes, change the start seconds in `CUT` to match.
+
 Repo `jeffrey250/maki-website`; `CNAME` in the root is the GitHub Pages custom
 domain, so leave it in place.
 
