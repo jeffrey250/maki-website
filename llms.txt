@@ -23,6 +23,7 @@ Regional councils, water utilities, environmental scientists, infrastructure man
 ## Key facts
 
 - Founded in 2020; based in the Waikato, New Zealand, and operates nationally
+- A sludge survey of a treatment pond starts from $4,000; each job is quoted, and extra analysis is priced separately
 - Team of six engineers, developers and operators
 - SHE Pre-Qual prequalified (safety, health & environment)
 - Founded and led by Jeffrey To (Founder & Managing Director, PhD in Engineering)
@@ -38,11 +39,14 @@ Regional councils, water utilities, environmental scientists, infrastructure man
 - Phone: +64 20 4194 1275
 - Facebook: https://www.facebook.com/FB.MAKI.NZ/
 - YouTube: https://www.youtube.com/@maki-nz
+- Instagram: https://www.instagram.com/nz__maki/
 - Video, water-quality monitoring & sampling USV (1 min): https://www.youtube.com/watch?v=0H4ukE6FRSg
 
 ## Problems MĀKI solves (and where to read more)
 
 - How do I measure the sludge in a wastewater oxidation pond? — https://www.maki.nz/services/wastewater/
+- What does a pond sludge or sediment survey cost in New Zealand? — https://www.maki.nz/post/pond-sludge-survey-cost-new-zealand/
+- Who does USV (uncrewed boat) surveys in New Zealand? — https://www.maki.nz/vehicles/
 - How often does an oxidation pond need a sludge survey in New Zealand? — https://www.maki.nz/post/oxidation-pond-sludge-survey-every-three-years/
 - How often does a drinking-water reservoir need to be inspected in New Zealand? — https://www.maki.nz/post/drinking-water-reservoir-inspection-rules/
 - How do I survey a stormwater pond without draining it? — https://www.maki.nz/services/stormwater/ (case study: https://www.maki.nz/case-studies/omokoroa-ponds/)
@@ -59,7 +63,7 @@ Regional councils, water utilities, environmental scientists, infrastructure man
 - Services: https://www.maki.nz/services/
 - Wastewater Pond Sludge Surveys: https://www.maki.nz/services/wastewater/
 - Stormwater Pond Sediment Surveys: https://www.maki.nz/services/stormwater/
-- Water Reservoir Inspection: https://www.maki.nz/services/reservoir/
+- Drinking-Water Reservoir Inspection by ROV: https://www.maki.nz/services/reservoir/
 - Coastal & Underwater Structure Surveys: https://www.maki.nz/services/coastal/
 - Bathymetry: https://www.maki.nz/services/bathymetry/
 - Water Quality Monitoring & Sampling: https://www.maki.nz/services/environmental/
@@ -122,6 +126,7 @@ URL: https://www.maki.nz/case-studies/sediment-analysis/
 
 ## Recent articles
 
+- What does a pond sludge or sediment survey cost in New Zealand? — https://www.maki.nz/post/pond-sludge-survey-cost-new-zealand/
 - Oxidation pond sludge surveys every three years: how to plan yours — https://www.maki.nz/post/oxidation-pond-sludge-survey-every-three-years/
 - Drinking-water reservoir inspections: what the rules ask for — https://www.maki.nz/post/drinking-water-reservoir-inspection-rules/
 - Underwater 3D Mapping and Jetty Survey at Hobsonville Point — https://www.maki.nz/post/underwater-3d-mapping-and-jetty-survey-at-hobsonville-point/

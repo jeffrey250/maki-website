@@ -763,6 +763,16 @@ section {
 }
 @media (max-width: 560px) { .cut-steps { grid-template-columns: 1fr; gap: 22px; } }
 
+/* ── USV SURVEYS (vehicles page) ── */
+.usv-info { padding: 72px 0; background: #f5f7f8; }
+.usv-info h2 { margin: 0 0 16px; }
+.usv-info .container > p { max-width: 70ch; }
+.usv-info a { color: #006C8C; text-decoration: underline; text-underline-offset: 3px; }
+.usv-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 36px; }
+.usv-faq h3 { margin: 0 0 8px; font-size: 20px; }
+.usv-faq p { margin: 0; }
+@media (max-width: 760px) { .usv-info { padding: 48px 0; } .usv-faq { grid-template-columns: 1fr; } }
+
 /* ── COUNCIL SPOTLIGHT ── */
 .council-spot {
   display: grid;

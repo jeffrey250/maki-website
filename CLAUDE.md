@@ -46,6 +46,11 @@ re-stamps the `?v=` cache-busting hashes on `app.js` / `styles.css`. It is
 idempotent — running it with nothing changed rewrites nothing. Serving the
 site still needs no build step; this only runs when content changes.
 
+`lastmod` only moves when a page's own wording or pictures change, not when the
+menu, footer or stamps do. After a push is live, `node indexnow.mjs` tells Bing
+which pages changed today (add `--dry` to preview). Google is separate: use
+Search Console.
+
 The four main service pages (`services/wastewater`, `stormwater`,
 `environmental`, `reservoir`) are built by the same command from
 `service-pages.mjs`: edit the wording there, not in their `index.html`. The menu

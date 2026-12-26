@@ -131,9 +131,12 @@ function schemaFor(path, ctx) {
       });
     }
   } else if (path !== "/") {
-    const label = { "/about/": "About", "/blog/": "News & Articles", "/services/": "Services", "/solutions/": "Solutions", "/products/": "Products", "/vehicles/": "Our Vehicles", "/recreational/": "Recreational", "/enquire/": "Enquire" }[path];
+    const label = { "/about/": "About", "/blog/": "News & Articles", "/services/": "Services", "/solutions/": "Solutions", "/products/": "Products", "/vehicles/": "Survey boats, ROVs and drones", "/recreational/": "Recreational", "/enquire/": "Enquire" }[path];
     if (!label) return "";
     crumbs.push({ name: label, item: ORIGIN + path });
+    if (path === "/vehicles/") {
+      graph.push({ "@type": "FAQPage", mainEntity: vm.runInContext("USV_FAQ", ctx).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+    }
   } else {
     return ""; // home already carries its full graph in the head
   }
@@ -288,13 +291,36 @@ for (const [path, file] of ROUTES.filter(([p]) => p.startsWith("/post/"))) {
 // Local date, not toISOString(): that is UTC, which is still yesterday for most
 // of a New Zealand morning.
 const today = new Date().toLocaleDateString("en-CA");
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
+
+// Only the page's own title, description, wording and pictures count as a change.
+// Every page is rewritten when the menu, the footer, a ?v= stamp or a font link
+// changes; dating those as updates would give all pages the same lastmod, which
+// search engines learn to ignore.
+const ownContent = (html) => {
+  const head = [/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/].map((re) => (html.match(re) || [""])[0]).join(" ");
+  const body = html.slice(html.indexOf("<body"))
+    .replace(/<header class="site-header[\s\S]*?<\/header>/g, "")
+    .replace(/<footer class="[\s\S]*?<\/footer>/g, "")
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<(?:img|source)[^>]*?\bsrc="(?:[^"]*\/)?([^"\/]+)"[^>]*>/g, " $1 ")
+    .replace(/<[^>]+>/g, " ");
+  return `${head} ${body}`.replace(/\s+/g, " ").trim();
+};
+const dates = new Map();
 function lastModified(file) {
+  if (dates.has(file)) return dates.get(file);
+  let date = today;
   try {
-    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { cwd: root, encoding: "utf8" }).trim();
-    return out || today;
-  } catch {
-    return today;
-  }
+    const now = ownContent(readFileSync(join(root, file), "utf8"));
+    for (const line of git("log", "--format=%H %cs", "--", file).trim().split("\n").filter(Boolean)) {
+      const [commit, day] = line.split(" ");
+      if (ownContent(git("show", `${commit}:${file}`)) !== now) break;
+      date = day;
+    }
+  } catch { /* not in git yet: today */ }
+  dates.set(file, date);
+  return date;
 }
 
 const entries = SITEMAP.map(([path, file, changefreq, priority]) =>
