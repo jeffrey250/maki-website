@@ -127,9 +127,9 @@ const posts = [
     category: "Pond surveys",
     date: "Dec 27, 2026",
     readTime: "4 min read",
-    excerpt: "A MĀKI sludge survey of a treatment pond starts from $4,000. Here is what moves the price up, what is extra, and how to compare quotes.",
+    excerpt: "A MĀKI sludge survey of a treatment pond starts from $4,000 plus GST. Here is what moves the price up, what is extra, and how to compare quotes.",
     content: [
-      { tag: "p", text: "A MĀKI sludge survey of a treatment pond starts from $4,000. We quote each job, because the price depends on the number of ponds, where they are, what is known about the pond floor, and what you need the results for. This guide explains each of those, so you can ask for the right thing and compare quotes fairly." },
+      { tag: "p", text: "A MĀKI sludge survey of a treatment pond starts from $4,000 plus GST. We quote each job, because the price depends on the number of ponds, where they are, what is known about the pond floor, and what you need the results for. This guide explains each of those, so you can ask for the right thing and compare quotes fairly." },
       { tag: "h3", text: "What changes the price" },
       { tag: "ul", items: ["<strong>Number and size of ponds.</strong> A small to medium pond typically takes one to three hours on site, so several ponds can often be done in one visit.", "<strong>Travel.</strong> Getting the team and boat to site is a cost whether you survey one pond or five.", "<strong>Access.</strong> A bank where a small boat can be launched by hand keeps things simple. Steep sides, fences and thick weed take longer.", "<strong>Aerators and obstacles.</strong> Survey lines have to be planned around them with your operator.", "<strong>What is known about the floor.</strong> Good drawings or an earlier survey save work. Without them, the floor has to be found another way.", "<strong>What you want back.</strong> A volume and a thickness map is less work than a full 3D model of the pond and its surroundings."] },
       { tag: "h3", text: "What is usually extra" },
