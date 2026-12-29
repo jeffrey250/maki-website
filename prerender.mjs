@@ -229,11 +229,11 @@ function matchFaq(html) {
     return `${open}\n${JSON.stringify(data, null, 2)}\n    ${close}`;
   });
 }
-const STATIC = ["services/bathymetry", "services/topography", "services/coastal", "case-studies", "case-studies/lakes-mapping", "case-studies/aotea-harbour", "case-studies/algae-bloom", "case-studies/ngaroto", "case-studies/rov-reservoir", "case-studies/taupo-reservoir", "case-studies/sediment-analysis", "case-studies/hobsonville-jetty", "case-studies/omokoroa-ponds", "privacy"];
+const STATIC = ["services/bathymetry", "services/topography", "services/coastal", "case-studies", "case-studies/lakes-mapping", "case-studies/aotea-harbour", "case-studies/algae-bloom", "case-studies/ngaroto", "case-studies/rov-reservoir", "case-studies/taupo-reservoir", "case-studies/sediment-analysis", "case-studies/hobsonville-jetty", "case-studies/omokoroa-ponds", "privacy", "demo-report"];
 for (const dir of STATIC) {
   const file = `${dir}/index.html`, isService = dir.startsWith("services/");
   let menu = shared(isService ? "/services/" : "/about/", "nav()");
-  if (dir === "privacy") menu = menu.replace('nav-link active"', 'nav-link "');
+  if (dir === "privacy" || dir === "demo-report") menu = menu.replace('nav-link active"', 'nav-link "');
   else if (!isService) menu = menu.replace('nav-link active" href="/about/"', 'nav-link " href="/about/"').replace('nav-link " href="/case-studies/"', 'nav-link active" href="/case-studies/"');
   const foot = shared("/services/", "footer()");
   const html = readFileSync(join(root, file), "utf8");
@@ -390,7 +390,7 @@ console.log(`case-study dateModified refreshed in ${dated} file(s).`);
 
 
 let stamped = 0;
-for (const file of [...new Set([...SITEMAP.map(([, f]) => f), "404.html", "privacy/index.html", "kayaksolo/index.html"])]) {
+for (const file of [...new Set([...SITEMAP.map(([, f]) => f), "404.html", "privacy/index.html", "demo-report/index.html", "kayaksolo/index.html"])]) {
   let html;
   try {
     html = readFileSync(join(root, file), "utf8");
