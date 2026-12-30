@@ -102,6 +102,7 @@ const products = [
 ];
 
 const videos = [
+  ["Exd_BrYqgPs", "Water Reservoir Inspection Without Draining It | ROV, Drone and 3D Model | MĀKI"],
   ["0H4ukE6FRSg", "Autonomous Water Quality Monitoring & Sampling USV | MAKI New Zealand"],
   ["mZN7Z2YUVyU", "Underwater 3D Mapping & Jetty Survey | MAKI USV Multibeam Sonar + RTK Drone | Auckland NZ"],
   ["x_8As6OCneA", "Water Reservoir Inspection Without Draining It | MĀKI ROV"],
@@ -199,10 +200,11 @@ const posts = [
       { tag: "h3", text: "What an ROV can and can't do" },
       { tag: "p", text: "An ROV shows you the floor, walls, columns, pipes and fittings while the tank is full. That avoids draining it, and under the rules a tank that has been drained for maintenance must be cleaned, disinfected and tested for E. coli before it goes back into use." },
       { tag: "p", text: "It doesn't replace the checks outside: hatches, vents, screens, roof joints, fences and locks. Many contamination risks start there. A drone can photograph the roof on the same visit." },
+      { tag: "youtube", id: "Exd_BrYqgPs", title: "Water reservoir inspection without draining it — MĀKI ROV, drone and 3D model", uploadDate: "2026-12-29T18:01:49-08:00", duration: "PT1M30S", description: "How MĀKI inspects a full water reservoir with an underwater ROV: close-up 4K video, a laser scale and robot arm if needed, drone photos of the outside, and a report, digital booklet and 3D model with the position of each finding. Some scenes are 3D animations or illustrations and are labelled in the video." },
       { tag: "image", src: asset("services/rs-model.jpg"), alt: "3D model of a drinking-water reservoir with the roof lifted off to show the inside" },
       { tag: "h3", text: "Get more from the visit" },
       { tag: "ul", items: ["Have the drawings ready, so what is found can be compared with what was built", "Agree the route first, so every wall, column and pipe is covered", "Ask for the time in the video for each finding, not just a list", "Keep the footage, so next year's inspection has something to be compared with"] },
-      { tag: "p", text: "The assessment stays with the supplier. A good record of the inside makes it much easier to do. See how we do it, with a 90-second film: <a href=\"/services/reservoir/\">water reservoir inspection by ROV</a>." }
+      { tag: "p", text: "The assessment stays with the supplier. A good record of the inside makes it much easier to do. See how we do it, and what you get: <a href=\"/services/reservoir/\">water reservoir inspection by ROV</a>." }
     ]
   },
   {
