@@ -6,13 +6,13 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <meta name="theme-color" content="#18222c">
-  <title>Get a Demo Report: Water Reservoir Inspection | MĀKI</title>
-  <meta name="description" content="See what you receive after an ROV and drone inspection of a water reservoir. Leave your details and download MĀKI's demo report.">
+  <title>Get a Demo Report: Reservoir Inspection or Pond Survey | MĀKI</title>
+  <meta name="description" content="See what you receive after a water reservoir inspection or a treatment pond sludge survey. Leave your details and download MĀKI's demo report.">
   <link rel="canonical" href="https://www.maki.nz/demo-report/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MĀKI">
-  <meta property="og:title" content="Get a Demo Report: Water Reservoir Inspection | MĀKI">
-  <meta property="og:description" content="See what you receive after an ROV and drone inspection of a water reservoir. Leave your details and download MĀKI's demo report.">
+  <meta property="og:title" content="Get a Demo Report: Reservoir Inspection or Pond Survey | MĀKI">
+  <meta property="og:description" content="See what you receive after a water reservoir inspection or a treatment pond sludge survey. Leave your details and download MĀKI's demo report.">
   <meta property="og:url" content="https://www.maki.nz/demo-report/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,27 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XFVGYCS8RH"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XFVGYCS8RH');</script>
   <script defer src="/assets/site.js?v=cea2d193"></script>
+  <script>
+  // The code at the end of the address picks the report: ?v=res (reservoir), ?v=pond (treatment pond). No code shows all of them to choose from.
+  // These codes are printed in QR codes, so never change one. The title is set here because HubSpot saves it with each sign-up.
+  var DR = {
+    res: { title: 'Demo Report: Water Reservoir Inspection | MĀKI', pdf: '/assets/demo-report/Maki-Reservoir-Inspection-Demo-Report.pdf' },
+    pond: { title: 'Demo Report: Treatment Pond Sludge Survey | MĀKI', pdf: '/assets/demo-report/Maki-Treatment-Pond-Sludge-Survey-Demo-Report.pdf' }
+  }, DR_KEY = (new URLSearchParams(location.search).get('v') || '').toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(DR, DR_KEY)) { document.documentElement.setAttribute('data-v', DR_KEY); document.title = DR[DR_KEY].title; } else DR_KEY = '';
+  </script>
   <style>
+    [data-r] { display: none; }
+    html:not([data-v]) [data-r="all"], html[data-v="res"] [data-r="res"], html[data-v="pond"] [data-r="pond"] { display: block; }
+    html:not([data-v]) .dr-one { display: none; }
+    .dr-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 34px; max-width: 900px; }
+    .dr-pick a { display: flex; flex-direction: column; background: #fff; border-radius: 8px; border-top: 5px solid #00A2D2; overflow: hidden; box-shadow: 0 10px 34px rgba(24,34,44,.12); color: inherit; text-decoration: none; }
+    .dr-pick a:hover, .dr-pick a:focus-visible { box-shadow: 0 14px 40px rgba(24,34,44,.24); }
+    .dr-pick img { width: 100%; height: auto; aspect-ratio: 91/72; object-fit: cover; object-position: top; display: block; }
+    .dr-pick div { padding: 20px 24px 24px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+    .sp main .dr-pick h2 { font-size: 23px; margin: 0 0 6px; }
+    .dr-pick p { margin: 0 0 18px; flex: 1; }
+    @media (max-width: 620px) { .dr-pick { grid-template-columns: minmax(0, 1fr); } }
     .sp .site-header { background: #18222c; }
     .dr { background: #f4f7f9; }
     #dr-done { outline: none; }
@@ -41,18 +61,30 @@
     .dr-card .hs-form-frame { min-height: 340px; margin: 12px 0 0; }
     .dr-card [hidden] { display: none; }
     @media (max-width: 860px) { .sp .dr { padding: 112px 0 56px; } .dr-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } .dr-copy { display: contents; } .dr-head { order: 1; } .dr-card { order: 2; padding: 24px 20px; } .dr-more { order: 3; } }
+      #dr-note span { display: none; } html[data-v="res"] #dr-note [data-r="res"], html[data-v="pond"] #dr-note [data-r="pond"] { display: inline; }
   </style>
 </head>
 <body class="sp">
 <header class="site-header"><nav class="nav"><a class="brand" href="/"><img src="/assets/media/001-MAKI-logo-inverse-strap_500pxSQ.png" alt="MAKI-logo"><span class="brand-tag">Together, we'll make waves.</span></a><button class="menu-toggle" type="button" aria-label="Open navigation">☰</button><div class="nav-links"><div class="nav-item"><a class="nav-link " href="/services/">Services</a><div class="dropdown"><a href="/services/wastewater/">Wastewater Pond Sludge Surveys</a><a href="/services/stormwater/">Stormwater Pond Sediment Surveys</a><a href="/services/environmental/">Water Quality Monitoring & Sampling</a><a href="/services/reservoir/">Water Reservoir Inspection</a><a href="/services/bathymetry/">Bathymetry</a><a href="/services/coastal/">Coastal & Underwater Structure Surveys</a><a href="/services/topography/">Topography</a></div></div><div class="nav-item"><a class="nav-link " href="/solutions/">Solutions</a><div class="dropdown"><a href="/solutions/?tab=usvs">Customised USV Boats</a><a href="/solutions/?tab=rovs">Customised ROVs</a><a href="/solutions/?tab=auvs">Customised AUVs</a><a href="/solutions/?tab=drones">Customised Drones</a><a href="/solutions/?tab=iot">IoT Solutions</a><a href="/solutions/?tab=ai">Software & AI Camera</a><a href="/solutions/?tab=satellite">Satellite Imagery</a></div></div><div class="nav-item"><a class="nav-link " href="/products/">Products</a><div class="dropdown"><a href="/products/?tab=recreational">Recreational Products</a><a href="/products/?tab=technical">Technical Products</a></div></div><div class="nav-item"><a class="nav-link " href="/case-studies/">Case Studies</a></div><div class="nav-item"><a class="nav-link " href="/about/">About</a></div><a class="button nav-cta" href="/enquire/">Get a quote</a></div></nav></header>
 <main>
-  <section class="dr"><div class="wrap dr-grid">
+  <section class="dr" data-r="all"><div class="wrap">
+    <h1>See what our reports look like</h1>
+    <p class="dr-lead">Choose a demo report, fill in the short form, and the download appears straight away.</p>
+    <div class="dr-pick">
+      <a href="/demo-report/?v=res"><img src="/assets/demo-report/cover.jpg" width="910" height="1286" alt=""><div><h2>Water reservoir inspection</h2><p>ROV and drone inspection of a drinking water reservoir. 7 pages.</p><span class="button">Get this report</span></div></a>
+      <a href="/demo-report/?v=pond"><img src="/assets/demo-report/pond-cover.jpg" width="910" height="1286" alt=""><div><h2>Treatment pond sludge survey</h2><p>Sonar survey of the sludge in a treatment pond. 8 pages.</p><span class="button">Get this report</span></div></a>
+    </div>
+  </div></section>
+  <section class="dr dr-one"><div class="wrap dr-grid">
     <div class="dr-copy">
-      <div class="dr-head">
+      <div class="dr-head"><div data-r="res">
         <h1>See what a reservoir inspection report looks like</h1>
         <p class="dr-lead">Get our demo report. It is a short example of what you receive after we inspect a water reservoir by ROV and drone, with no draining and nobody inside the tank.</p>
-      </div>
-      <div class="dr-more">
+      </div><div data-r="pond">
+        <h1>See what a pond sludge survey report looks like</h1>
+        <p class="dr-lead">Get our demo report. It is a short example of what you receive after we survey the sludge in a treatment pond by robotic boat and sonar, with the pond full and nobody out on the water.</p>
+      </div></div>
+      <div class="dr-more"><div data-r="res">
         <div class="dr-pages">
           <img src="/assets/demo-report/cover.jpg" width="910" height="1286" alt="Demo report cover with the executive summary">
           <img src="/assets/demo-report/model.jpg" width="910" height="1286" alt="Demo report page with the 3D model of a reservoir">
@@ -65,18 +97,34 @@
           <li><b>Suggested follow-up</b> for each finding.</li>
         </ul>
         <p class="small" style="margin-top:14px">The reservoir, findings and pictures in the demo are made up, to show the layout and the level of detail you get.</p>
+        </div><div data-r="pond">
+        <div class="dr-pages">
+          <img src="/assets/demo-report/pond-cover.jpg" width="910" height="1286" alt="Demo report cover with the executive summary">
+          <img src="/assets/demo-report/pond-map.jpg" width="910" height="1286" alt="Demo report page with the sludge thickness map">
+          <img src="/assets/demo-report/pond-volumes.jpg" width="910" height="1286" alt="Demo report page with sludge volumes and a 3D view of the pond">
+        </div>
+        <ul>
+          <li><b>A clear summary</b> with the sludge volume on page one.</li>
+          <li><b>A sludge thickness map</b> and cross-sections of the pond.</li>
+          <li><b>Volumes by zone</b>, and where to start cleaning out.</li>
+          <li><b>Change since the last survey</b>, and what the survey covers for a consent.</li>
+        </ul>
+        <p class="small" style="margin-top:14px">The pond, numbers and pictures in the demo are made up, to show the layout and the level of detail you get.</p>
+        </div>
+        <p class="small" style="margin-top:10px"><a href="/demo-report/">See all demo reports</a></p>
       </div>
     </div>
     <div class="dr-card">
       <div id="dr-form">
         <h2>Get the demo report</h2>
-        <p id="dr-note">7 pages, PDF. Fill in the short form and the download appears straight away.</p>
+        <p id="dr-note"><span data-r="res">Water reservoir inspection, 7 pages, PDF.</span><span data-r="pond">Treatment pond sludge survey, 8 pages, PDF.</span> Fill in the short form and the download appears straight away.</p>
         <div class="hs-form-frame" data-region="na1" data-form-id="fa9e09bd-8437-4933-b48c-17ad72d95a5c" data-portal-id="44017519"></div>
         <p class="small" style="margin-top:14px">We use your details to send the report and follow up about it. See our <a href="/privacy/">privacy policy</a>. Form not showing? Email <a href="mailto:info@maki.nz">info@maki.nz</a>.</p>
       </div>
       <div id="dr-done" hidden tabindex="-1">
         <h2>Thank you. Here is your report.</h2>
-        <p>If you have a reservoir to inspect, tell us its size and location and we will come back with a method and a price.</p>
+        <p data-r="res">If you have a reservoir to inspect, tell us its size and location and we will come back with a method and a price.</p>
+        <p data-r="pond">If you have a pond to survey, tell us its size and location and we will come back with a method and a price.</p>
         <p><a class="button" id="dr-pdf" target="_blank" rel="noopener">Open the report (PDF)</a></p>
         <p class="small">Questions? <a href="mailto:info@maki.nz">info@maki.nz</a> or <a href="tel:+642041941275">+64 20 4194 1275</a></p>
       </div>
@@ -84,11 +132,13 @@
   </div></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div><h3>MĀKI</h3><p>Together, we'll make waves.</p><p>Pond surveys, water monitoring and reservoir inspection by robotic boat, ROV and drone. Based in the Waikato, working across New Zealand.</p></div><div><h3>Services</h3><a href="/services/wastewater/">Wastewater Pond Sludge Surveys</a><a href="/services/stormwater/">Stormwater Pond Sediment Surveys</a><a href="/services/environmental/">Water Quality Monitoring & Sampling</a><a href="/services/reservoir/">Water Reservoir Inspection</a><a href="/services/bathymetry/">Bathymetry</a><a href="/services/coastal/">Coastal & Underwater Structure Surveys</a><a href="/services/topography/">Topography</a></div><div><h3>Explore</h3><a href="/services/">All services</a><a href="/solutions/">Solutions</a><a href="/products/">Products</a><a href="/about/">About MĀKI</a><a href="/profile/">Company Profile</a><a href="/case-studies/">Case Studies</a><a href="/blog/">News</a><a href="/enquire/">Enquiry</a></div><div><h3>Contact Us</h3><a href="mailto:info@maki.nz">info@maki.nz</a><a href="tel:+642041941275">+64 20 4194 1275</a><a href="https://www.facebook.com/FB.MAKI.NZ/" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/maki-products-limited/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@maki-nz" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/nz__maki/" target="_blank" rel="noopener">Instagram</a></div></div><div class="fineprint">© 2026 by MĀKI &nbsp;|&nbsp; <a href="/privacy/" style="color:rgba(255,255,255,.5)">Privacy Policy</a></div></div></footer>
-<script src="https://js.hsforms.net/forms/embed/44017519.js" defer></script>
 <script>
+// The form only loads once a report is picked.
+if (DR_KEY) { var h = document.createElement('script'); h.src = 'https://js.hsforms.net/forms/embed/44017519.js'; h.defer = true; document.body.appendChild(h); }
+
 // Sign-ups go to the HubSpot form "Demo report request". The download shows once HubSpot confirms it was sent.
 (function () {
-  function done() { document.getElementById('dr-pdf').href = '/assets/demo-report/Maki-Reservoir-Inspection-Demo-Report.pdf'; var d = document.getElementById('dr-done'); document.getElementById('dr-form').hidden = true; d.hidden = false; d.focus(); d.scrollIntoView({ block: 'center' }); }
+  function done() { if (!DR_KEY) return; document.getElementById('dr-pdf').href = DR[DR_KEY].pdf; var d = document.getElementById('dr-done'); document.getElementById('dr-form').hidden = true; d.hidden = false; d.focus(); d.scrollIntoView({ block: 'center' }); }
   window.addEventListener('hs-form-event:on-submission:success', done);
   var t = document.querySelector('.menu-toggle'); if (t) t.addEventListener('click', function () { document.querySelector('.nav-links').classList.toggle('open'); });
 })();
